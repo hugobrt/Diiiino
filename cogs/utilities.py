@@ -106,13 +106,9 @@ class Utilities(commands.Cog):
         await interaction.channel.send(embed=embed)
         await interaction.response.send_message("✅ Ton embed a été envoyé !", ephemeral=True)
 
-    # ==========================================
-    #         COMMANDE DE PRISE EN CHARGE TICKET
-    # ==========================================
     @app_commands.command(name="hld", description="Prise en charge ticket")
     @app_commands.default_permissions(administrator=True)
     async def hld(self, interaction: discord.Interaction):
-        # 1er Embed : Avec la PP de l'admin
         embed1 = discord.Embed(
             description=f"**Ticket handled by:** {interaction.user.mention}",
             color=discord.Color.blue()
@@ -120,7 +116,6 @@ class Utilities(commands.Cog):
         embed1.set_author(name=interaction.user.name, icon_url=interaction.user.display_avatar.url)
         await interaction.channel.send(embed=embed1)
 
-        # 2ème Embed : Avec la PP du serveur
         embed2 = discord.Embed(
             description="**Demande traitée sous 24h maximum**\nMerci de patienter pendant que le staff examine votre requête.",
             color=discord.Color.gold()
@@ -131,6 +126,19 @@ class Utilities(commands.Cog):
             embed2.set_author(name=interaction.guild.name)
             
         await interaction.channel.send(embed=embed2)
+        await interaction.response.send_message("✅ Messages de prise en charge envoyés !", ephemeral=True)
+
+    # ==========================================
+    #         COMMANDE DE BIENVENUE DINOCORE
+    # ==========================================
+    @app_commands.command(name="bv", description="Souhaite la bienvenue à un membre de la Dinocore.")
+    @app_commands.describe(member="Le membre à accueillir")
+    async def bv(self, interaction: discord.Interaction, member: discord.Member):
+        # On envoie le message personnalisé dans le salon
+        await interaction.channel.send(f"{member.mention}, bienvenue dans la dinocore, en tant que représentant de la dinocore mon équipe et moi même te souhaitons la bienvenue")
+        
+        # On confirme à celui qui a tapé la commande que c'est bien envoyé (invisible pour les autres)
+        await interaction.response.send_message("✅ Message de bienvenue envoyé !", ephemeral=True)
 
 async def setup(bot):
     await bot.add_cog(Utilities(bot))
