@@ -303,6 +303,7 @@ class Community(commands.Cog):
         app_commands.Choice(name="RAWPVCK", value="rawpvck"),
         app_commands.Choice(name="Dyph", value="dyph"),
         app_commands.Choice(name="NRKI", value="nrki")
+        app_commands.Choice(name="Light", value="nrki")
     ])
     async def rs(self, interaction: discord.Interaction, artiste: app_commands.Choice[str]):
         
@@ -337,7 +338,11 @@ class Community(commands.Cog):
             embed.add_field(name="🎧 Spotify", value="[Écouter sur Spotify](https://open.spotify.com/intl-fr/artist/1t8yas984NoFDReRcOpI3n?si=32p1SJtBSsu6m3iCVett5A)", inline=False)
             embed.add_field(name="📺 Tiktok", value="[Voir sur Tiktok](https://www.tiktok.com/@nrkihard?is_from_webapp=1&sender_device=pc)", inline=False)
             embed.add_field(name="📸 Instagram", value="[Suivre sur Instagram](https://www.instagram.com/nrkihard?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==)", inline=False)
-            
+        
+        elif artiste.value == "Light":
+            embed.description = "Retrouve **Light** sur ses plateformes !"
+            embed.add_field(name="🎧 Soundcloud", value="[Écouter sur Soundcloud](https://soundcloud.com/light-818929084)", inline=False)
+        
         embed.set_footer(text="Soutiens nos artistes ! ❤️")
         await interaction.response.send_message(embed=embed)
 
