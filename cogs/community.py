@@ -302,7 +302,7 @@ class Community(commands.Cog):
         app_commands.Choice(name="Oddymatt", value="oddymatt"),
         app_commands.Choice(name="RAWPVCK", value="rawpvck"),
         app_commands.Choice(name="Dyph", value="dyph"),
-        app_commands.Choice(name="NRKI", value="nrki")
+        app_commands.Choice(name="NRKI", value="nrki"),
         app_commands.Choice(name="Light", value="nrki")
     ])
     async def rs(self, interaction: discord.Interaction, artiste: app_commands.Choice[str]):
