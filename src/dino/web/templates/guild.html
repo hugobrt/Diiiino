@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+{% macro start(action) %}
+<form method="post" action="/guild/{{ guild.id }}/{{ action }}">
+  <input type="hidden" name="csrf" value="{{ session.csrf_token }}">
+{% endmacro %}
+{% macro channel_select(selected=none, optional=false) %}
+<label>Salon
+  <select name="channel" {% if not optional %}required{% endif %}>
+    {% if optional %}<option value="">Désactivé</option>{% endif %}
+    {% for channel in channels %}
+    <option value="{{ channel.id }}" {% if channel.id == selected %}selected{% endif %}>#{{ channel.name }}</option>
+    {% endfor %}
+  </select>
+</label>
+{% endmacro %}
+{% block content %}
+<h1>{{ guild.name }}</h1>
+
+<section>
+  <h2>Message de bienvenue</h2>
+  {{ start("welcome") }}
+    {{ channel_select(welcome.welcome_channel_id if welcome else none, optional=true) }}
+    <label>Message (balises : {user}, {server}, {count})
+      <textarea name="message" maxlength="2000">{{ welcome.welcome_message if welcome else "Bienvenue {user} !" }}</textarea>
+    </label>
+    <label>Image (lien https, facultatif)
+      <input type="url" name="image" value="{{ welcome.welcome_image or '' if welcome else '' }}">
+    </label>
+    <button>Enregistrer</button>
+  </form>
+</section>
+
+<section>
+  <h2>Commandes personnalisées</h2>
+  {{ start("command") }}
+    <div class="row">
+      <label>Nom (sans le !) <input name="name" maxlength="32" required></label>
+      <label>Couleur <input name="color" value="#5865F2" pattern="#?[0-9a-fA-F]{6}" required></label>
+    </div>
+    <label>Titre <input name="title" maxlength="256" required></label>
+    <label>Description <textarea name="description" maxlength="4000" required></textarea></label>
+    <button>Créer ou modifier</button>
+  </form>
+  {% for command in commands %}
+  <div class="item">
+    <span><strong>!{{ command.name }}</strong> {{ command.title }}</span>
+    {{ start("command-delete") }}
+      <input type="hidden" name="name" value="{{ command.name }}">
+      <button class="danger">Supprimer</button>
+    </form>
+  </div>
+  {% endfor %}
+</section>
+
+<section>
+  <h2>Événements</h2>
+  {{ start("event") }}
+    {{ channel_select() }}
+    <div class="row">
+      <label>Titre <input name="title" maxlength="200" required></label>
+      <label>Date et heure <input name="date" maxlength="200" placeholder="Vendredi 20h" required></label>
+    </div>
+    <label>Description <textarea name="description" maxlength="3500" required></textarea></label>
+    <button>Créer l'événement</button>
+  </form>
+  {% for event, count in events %}
+  <div class="item">
+    <span><strong>{{ event.title }}</strong> {{ count }} participant(s)</span>
+    {{ start("event-close") }}
+      <input type="hidden" name="event" value="{{ event.id }}">
+      <button class="danger">Clôturer</button>
+    </form>
+  </div>
+  {% endfor %}
+</section>
+
+<section>
+  <h2>Annonce</h2>
+  {{ start("embed") }}
+    {{ channel_select() }}
+    <label>Titre <input name="title" maxlength="256" required></label>
+    <label>Description <textarea name="description" maxlength="4000" required></textarea></label>
+    <div class="row">
+      <label>Couleur <input name="color" value="#5865F2" pattern="#?[0-9a-fA-F]{6}" required></label>
+      <label>Image (lien https, facultatif) <input type="url" name="image"></label>
+    </div>
+    <button>Envoyer</button>
+  </form>
+</section>
+
+<section>
+  <h2>Règlement avec captcha</h2>
+  {{ start("rules") }}
+    {{ channel_select() }}
+    <label>Texte <textarea name="text" maxlength="4000" required>{{ default_rules }}</textarea></label>
+    <label>Rôle donné après validation
+      <select name="role" required>
+        {% for role in roles %}<option value="{{ role.id }}">{{ role.name }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>ID du message à modifier (vide : nouveau message)
+      <input name="message_id" inputmode="numeric" pattern="[0-9]{1,20}">
+    </label>
+    <button>Envoyer ou modifier</button>
+  </form>
+</section>
+
+<section>
+  <h2>Rôles auto-attribuables</h2>
+  <p class="hint">Seuls apparaissent les rôles sans permission sensible, placés sous le tien et sous celui du bot.</p>
+  {{ start("roles") }}
+    {{ channel_select() }}
+    <label>Rôles (Ctrl pour en choisir plusieurs, 25 maximum)
+      <select name="roles" multiple required size="8">
+        {% for role in roles %}<option value="{{ role.id }}">{{ role.name }}</option>{% endfor %}
+      </select>
+    </label>
+    <button>Envoyer le panneau</button>
+  </form>
+</section>
+{% endblock %}

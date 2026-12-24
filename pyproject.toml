@@ -1,0 +1,60 @@
+[project]
+name = "dino-bot"
+version = "2.0.0"
+description = "Bot Discord communautaire de la Dinocore"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "CC0-1.0"
+dependencies = [
+    "discord.py>=2.7.1,<2.8",
+    "aiohttp>=3.14.5,<4",
+    "sqlalchemy[asyncio]>=2.1,<2.2",
+    "asyncpg>=0.32,<0.33",
+    "alembic>=1.20,<2",
+    "pydantic-settings>=2.16,<3",
+    "jinja2>=3.1.6,<4",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2,<10",
+    "pytest-asyncio>=1.5,<2",
+    "ruff>=0.17,<0.18",
+    "mypy>=1.18,<3",
+    "pip-audit>=2.9,<3",
+    # PostgreSQL embarqué : les tests tournent sur le vrai moteur, sans installation.
+    "pixeltable-pgserver>=0.7,<0.8",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/dino"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+filterwarnings = ["error::RuntimeWarning"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "ASYNC", "SIM", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003"]  # accents et émojis français volontaires
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S"]
+
+[tool.mypy]
+files = ["src", "tests"]
+strict = true
+exclude = ["migrations/versions"]
+
+[[tool.mypy.overrides]]
+module = ["pixeltable_pgserver.*"]
+ignore_missing_imports = true

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<section>
+  <h1>Tes serveurs</h1>
+  {% for guild in guilds %}
+  <a class="item" href="/guild/{{ guild.id }}">{{ guild.name }}</a>
+  {% else %}
+  <p>Aucun serveur où tu as la permission « Gérer le serveur » et où le bot est présent.</p>
+  {% endfor %}
+</section>
+{% if is_owner %}
+<section>
+  <h2>Activité du bot</h2>
+  <p class="hint">Commune à tous les serveurs. Revient à la valeur par défaut au redémarrage.</p>
+  <form method="post" action="/status">
+    <input type="hidden" name="csrf" value="{{ session.csrf_token }}">
+    <label>Type
+      <select name="type">
+        <option value="playing">Joue à</option>
+        <option value="watching">Regarde</option>
+        <option value="listening">Écoute</option>
+        <option value="competing">Participe à</option>
+      </select>
+    </label>
+    <label>Texte <input name="text" maxlength="128" required></label>
+    <button>Mettre à jour</button>
+  </form>
+</section>
+{% endif %}
+{% endblock %}

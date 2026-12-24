@@ -1,0 +1,37 @@
+# Liens affichés par /social et /rs. Modifiable sans toucher au code.
+
+# Réseaux de la communauté : décommente et remplace par tes vrais liens.
+# [social]
+# "💬 Discord" = "https://discord.gg/..."
+# "📺 YouTube" = "https://youtube.com/..."
+# "🎮 Twitch" = "https://twitch.tv/..."
+# "📸 Instagram" = "https://instagram.com/..."
+# "🎵 TikTok" = "https://tiktok.com/@..."
+# "🐦 Twitter / X" = "https://x.com/..."
+
+[artists.Inima]
+"🎧 Soundcloud" = "https://soundcloud.com/inima404"
+"🔗 Linktree" = "https://linktr.ee/inima.404"
+"📸 Instagram" = "https://www.instagram.com/inima.404"
+
+[artists.Oddymatt]
+"🎧 Spotify" = "https://open.spotify.com/intl-fr/artist/7J8dXDX8bBsEs4N1tWJDnI"
+"🔗 Site" = "https://oddymatt.com/"
+"📸 Instagram" = "https://www.instagram.com/oddymatt_music"
+
+[artists.RAWPVCK]
+"🎧 Spotify" = "https://open.spotify.com/intl-fr/artist/0u4s0r7U9ryKAz568hYnhe"
+"🔗 Linktree" = "https://linktr.ee/rawpvck"
+"📸 Instagram" = "https://www.instagram.com/rawpvck"
+
+[artists.Dyph]
+"🎧 Spotify" = "https://open.spotify.com/intl-fr/artist/0sdN10uN7U1xmEbPlkla7k"
+"📸 Instagram" = "https://www.instagram.com/dyphmusic"
+
+[artists.NRKI]
+"🎧 Spotify" = "https://open.spotify.com/intl-fr/artist/1t8yas984NoFDReRcOpI3n"
+"🎵 TikTok" = "https://www.tiktok.com/@nrkihard"
+"📸 Instagram" = "https://www.instagram.com/nrkihard"
+
+[artists.Light]
+"🎧 Soundcloud" = "https://soundcloud.com/light-818929084"

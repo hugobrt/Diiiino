@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dino Bot</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="/">🦖 Dino Bot</a>
+    {% if session %}
+    <form method="post" action="/logout">
+      <input type="hidden" name="csrf" value="{{ session.csrf_token }}">
+      <span>{{ session.username }}</span>
+      <button class="quiet">Déconnexion</button>
+    </form>
+    {% endif %}
+  </header>
+  <main>
+    {% if flash is defined and flash %}<p class="flash" role="status">{{ flash }}</p>{% endif %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>
